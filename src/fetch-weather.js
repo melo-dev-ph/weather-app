@@ -53,6 +53,7 @@ export class FetchWeather {
         let data =  await this.fetchJSON(location);
         this.hideOverlayModule.hideOverlay();
         this.manageWeatherDetails(data);
+        this.test(data);
     }
 
     manageWeatherDetails(weatherData) { // for testing purpose only. I must create a function for this soon
