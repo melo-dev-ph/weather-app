@@ -1,37 +1,35 @@
+import { HideOverlay } from "./hide-overlay.js";
+import { ManageDetails } from "./manage-details.js";
 export class FetchWeather {
     constructor() {
         this.apiKey = 'LBFJSZQRV6KEK72LBAR8ARCSP';
         this.apiURL = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/';
-        this.locationInput = document.getElementById('location');
-        this.locationBtn = document.getElementById('search-btn');
+        this.locationInput = document.querySelectorAll('.input');
+        this.locationBtn = document.querySelectorAll('.btn');
         this.getLocation = new GetLocation();
+        this.hideOverlayModule = new HideOverlay();
+        this.manageDetailsModule = new ManageDetails();
     }
 
     async fetchWeatherData() {
-        this.locationInput.addEventListener('keypress', async (e) => {
-            if(e.key === 'Enter') {
-                console.log('Inside the Fetch Weather Data');
-                const location = this.getLocation.getLocationInput();
+        this.locationInput.forEach((input) => {
+                input.addEventListener('keypress', async (e) => {
+                if(e.key === 'Enter') {
+                    this.appendWeatherDetails();
+                }
+            });
+        })
 
-                //test
-                let data =  await this.fetchJSON(location);
-                this.test(data);
-            }
-        });
-
-        this.locationBtn.addEventListener('click', async (e) => {
-            console.log('Inside the Fetch Weather Data');
-            const location = this.getLocation.getLocationInput();
-
-            //test
-            let data =  await this.fetchJSON(location);
-            this.test(data)
-        });
+        this.locationBtn.forEach((btn) => {
+                btn.addEventListener('click', async (e) => {
+                this.appendWeatherDetails();
+            });
+        })
     }
 
     async fetchJSON(location) {
         let temporaryLocation = await location;
-        const apiEndpoint = `${this.apiURL}${temporaryLocation}?key=${this.apiKey}&include=days,hours,alerts,current&elements=tempmax,tempmin,temp,windspeed`;
+        const apiEndpoint = `${this.apiURL}${temporaryLocation}?key=${this.apiKey}&include=days,hours,alerts,current&elements=tempmax,tempmin,temp,windspeed,cloudcover,precip`;
 
         try {
             const response = await fetch(apiEndpoint);
@@ -48,8 +46,22 @@ export class FetchWeather {
         }
     }
 
+    async appendWeatherDetails() {
+        console.log('Inside the Fetch Weather Data');
+        const location = this.getLocation.getLocationInput();
+
+        let data =  await this.fetchJSON(location);
+        this.hideOverlayModule.hideOverlay();
+        this.manageWeatherDetails(data);
+    }
+
+    manageWeatherDetails(weatherData) { // for testing purpose only. I must create a function for this soon
+        this.manageDetailsModule.manageDetails(weatherData.address, weatherData.currentConditions.temp, weatherData.currentConditions.windspeed, weatherData.currentConditions.cloudcover, weatherData.currentConditions.precip);
+    }
+
     test(weatherData) { // for testing purpose only. I must create a function for this soon
         console.log("Full Data:", weatherData);
+        console.log("Address: ", weatherData.currentConditions.temp);
         console.log("Days Array:", weatherData.days);
         console.log("Current Temp:", weatherData.currentConditions?.temp);
     }
@@ -57,21 +69,28 @@ export class FetchWeather {
 
 class GetLocation {
     constructor() {
-        this.startOverlayPage = document.getElementById('start-overlay');
-        this.locationInput = document.getElementById('location');
-        this.locationBtn = document.getElementById('search-btn');
+        this.locationInput = document.querySelectorAll('.input');
     }
 
     getLocationInput() {
         console.log('Input Entered'); // to be removed
-        const value = this.locationInput.value;
+        let finalValue = '';
+
+        this.locationInput.forEach((input) => {
+            if(input.value.trim() !== ''){
+                finalValue = input.value.trim();
+            }
+        })
+        
         this.clearLocationInput();
-        console.log(value); // to be removed
-        return value;   
+        console.log(finalValue); // to be removed
+        return finalValue;   
     }
 
     clearLocationInput() {
-        this.locationInput.value = '';
+        this.locationInput.forEach((input) => {
+            input.value = '';
+        })
     }
 
     

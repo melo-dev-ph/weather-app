@@ -11,9 +11,70 @@
             <div class="wrapper">
                 <div class="search-bar">
                     <h1>WeatherCaster</h1>
-                    <input type="text" id="location" name="location" placeholder="eg. Valenzuela, Philippines">
-                    <button id="search-btn">↑</button>
+                    <input type="text" class="input" id="location" name="location" placeholder="eg. Valenzuela, Philippines">
+                    <button id="search-btn" class="btn">↑</button>
                 </div>
+
+                <div id="toogle">
+                    <div class="wrapper">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-content" class="hide">
+            <div class="wrapper">
+                <div id="header">
+                    <div class="wrapper">
+                        <div class="search-bar">
+                            <input type="text" class="input" id="location" name="location" placeholder="eg. Valenzuela, Philippines">
+                            <button id="search-btn" class="btn">↑</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="main-body">
+                    <div class="wrapper">
+                        <div class="av-temp">
+                            <h1 class="country">Philippines</h1>
+                            <p class="main-temp"><span class="temp">76.5</span> F</p>
+                        </div>
+
+                        <div id="weather-details">
+                            <div id="wind-details">
+                                <h1 class="wind">Wind</h1>
+                                <p><spand class="windspeed">4.7</spand> mph</p>
+                            </div>
+
+                            <div id="humidity-details">
+                                <h1 class="humidity">Humidity</h1>
+                                <p><span class="humidity-percentage">95.5</span>%</p>
+                            </div>
+
+                            <div id="cloud-cover-details">
+                                <h1 class="cloud-cover">Cloud Cover</h1>
+                                <p><span class="cloud-cover-percentage">100</span>%</p>
+                            </div>
+
+                            <div id="precipitation-details">
+                                <h1 class="precipitation">Precipitation</h1>
+                                <p><span class="precipitation-percentage">0.014</span> in</p>
+                            </div>
+                        </div>
+
+                        <div id="forecast-details">
+                            <div class="wrapper">
+                                <div class="day">
+                                    <h1 class="date"></h1>
+                                    <p class="weather"></p>
+                                    <p class="temps"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </body>
