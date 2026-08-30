@@ -1,5 +1,7 @@
 import { HideOverlay } from "./hide-overlay.js";
 import { ManageDetails } from "./manage-details.js";
+import { FutureForecast } from "./future-forecast.js"
+
 export class FetchWeather {
     constructor() {
         this.apiKey = 'LBFJSZQRV6KEK72LBAR8ARCSP';
@@ -9,6 +11,7 @@ export class FetchWeather {
         this.getLocation = new GetLocation();
         this.hideOverlayModule = new HideOverlay();
         this.manageDetailsModule = new ManageDetails();
+        this.futureForecast = new FutureForecast();
     }
 
     async fetchWeatherData() {
@@ -29,7 +32,7 @@ export class FetchWeather {
 
     async fetchJSON(location) {
         let temporaryLocation = await location;
-        const apiEndpoint = `${this.apiURL}${temporaryLocation}?key=${this.apiKey}&include=days,hours,alerts,current&elements=tempmax,tempmin,temp,windspeed,cloudcover,precip`;
+        const apiEndpoint = `${this.apiURL}${temporaryLocation}?key=${this.apiKey}&include=days,hours,alerts,current&elements=tempmax,tempmin,temp,windspeed,cloudcover,precip,datetime,temp,icon,conditions`;
 
         try {
             const response = await fetch(apiEndpoint);
@@ -53,6 +56,7 @@ export class FetchWeather {
         let data =  await this.fetchJSON(location);
         this.hideOverlayModule.hideOverlay();
         this.manageWeatherDetails(data);
+        this.futureForecast.fetchFutureForecast(data);
         this.test(data);
     }
 
