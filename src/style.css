@@ -1,6 +1,9 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
 * {
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
 body {
@@ -12,6 +15,14 @@ body {
     overflow-y: auto;
 
     display: flex;
+
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    
+
 }
 
 /* toogle for js*/
@@ -28,6 +39,88 @@ body {
 
     align-items: center;
     justify-content: center;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.search-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}   
+
+.search-bar > h1 {
+    font-size: 4rem;
+}
+
+.search-wrapper {
+    display: flex;
+    
+    justify-content: center;
+    align-items: center;
+}
+
+.search-wrapper {
+    background-color: white;
+    padding: 20px 50px;
+
+    border: 2px solid black;
+    border-radius: 90px;
+}
+
+.search-wrapper > input {
+    border-radius: 20px 0px 0px 20px;
+    border: 2px solid transparent;
+
+    transition: 0.2s ease;
+
+    padding: 1px 0 0 10px;
+}
+
+.search-wrapper > button {
+    border-radius: 0px 20px 20px 0px;
+    border: 2px solid transparent;
+    background-color: black;
+    color: white;
+
+    transition: 0.2s ease;
+}
+
+.search-wrapper > button:hover {
+    transform: scale(1.10);
+
+    border: 2px solid black;
+    background-color: white;
+    color: black;
+
+    cursor: pointer;
+}
+
+.search-wrapper:has(input:focus) {
+    input {
+        border: 2px solid skyblue;
+        transform: scale(1.05);
+    }
+
+    button {
+        border: 2px solid black;
+        transform: scale(1.05);
+    }
+}
+
+.search-wrapper:has(input:hover) {
+    input {
+        border: 2px solid skyblue;
+    }
+
+    button {
+        border: 2px solid black;
+        background-color: white;
+        color: black;
+    }
+    
 }
 
 #main-content {
@@ -38,6 +131,9 @@ body {
 
     justify-content: center;
     align-items: center;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
 }
 #main-body {
