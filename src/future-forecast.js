@@ -16,8 +16,9 @@ export class FutureForecast {
 
             let weather = data.days[i].conditions;
             let temp = data.days[i].temp;
+            let icon = data.days[i].icon;
 
-            this.addDayContainerModule.appendDayContainer(formattedDate, weather, temp);
+            this.addDayContainerModule.appendDayContainer(formattedDate, weather, temp, icon);
         }
     }
 
@@ -28,20 +29,21 @@ class AddDayContainer {
         this.container = document.querySelector('#forecast-details > .wrapper');
     }
 
-    appendDayContainer(day, weather, temp) {
-
+    appendDayContainer(day, weather, temp, data) {
         if(!this.container) {
-            console.error('Container not found');
+            console.error('Contaisner not found');
             return;
         };
 
         const containerForDay = this.addContainerForDay();
         const containerForDate = this.addContainerForDate(day);
+        const containerForIcon = this.addContainerForIcon(data);
         const containerForWeather = this.addContainerForWeather(weather);
         const containerForTemp = this.addContainerForTemp(temp);
 
         this.container.appendChild(containerForDay);
         containerForDay.appendChild(containerForDate);
+        containerForDay.appendChild(containerForIcon);
         containerForDay.appendChild(containerForWeather);
         containerForDay.appendChild(containerForTemp);
     }
@@ -71,6 +73,13 @@ class AddDayContainer {
         temp.classList.add('temps');
         temp.textContent = temperature;
         return temp;
+    }
+
+    addContainerForIcon(weatherData) {
+        const weatherIcon = document.createElement('img');
+        const iconCode = weatherData;
+        weatherIcon.src = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/main/PNG/1st%20Set%20-%20Color/${iconCode}.png`;
+        return weatherIcon;
     }
 
     clearContainers() {

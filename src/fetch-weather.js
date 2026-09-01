@@ -1,6 +1,7 @@
 import { HideOverlay } from "./hide-overlay.js";
 import { ManageDetails } from "./manage-details.js";
 import { FutureForecast } from "./future-forecast.js"
+import { ToggleCelcius } from './toggle-celcius.js';
 
 export class FetchWeather {
     constructor() {
@@ -12,6 +13,7 @@ export class FetchWeather {
         this.hideOverlayModule = new HideOverlay();
         this.manageDetailsModule = new ManageDetails();
         this.futureForecast = new FutureForecast();
+        this.toggleCelcius = new ToggleCelcius();
     }
 
     async fetchWeatherData() {
@@ -52,6 +54,7 @@ export class FetchWeather {
     async appendWeatherDetails() {
         console.log('Inside the Fetch Weather Data');
         const location = this.getLocation.getLocationInput();
+        this.toggleCelcius.switchToDefault();
 
         let data =  await this.fetchJSON(location);
         this.hideOverlayModule.hideOverlay();
